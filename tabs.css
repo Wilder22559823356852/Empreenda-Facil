@@ -1,0 +1,123 @@
+/* Sistema de Tabs */
+.tab-button {
+    transition: all 0.3s ease;
+    background: transparent;
+    color: #cbd5e1;
+    border: none;
+    font-weight: 600;
+}
+
+.tab-button:hover {
+    background: rgba(51, 65, 85, 0.5);
+    color: white;
+}
+
+.tab-button.active {
+    background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+    color: white;
+    box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.3);
+}
+
+.tab-content {
+    display: none;
+    animation: fadeIn 0.4s ease-in;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Navegação de Tabs */
+#tabsNavigation {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+#tabsNavigation::-webkit-scrollbar {
+    height: 6px;
+}
+
+#tabsNavigation::-webkit-scrollbar-track {
+    background: #1e293b;
+    border-radius: 3px;
+}
+
+#tabsNavigation::-webkit-scrollbar-thumb {
+    background: #475569;
+    border-radius: 3px;
+}
+
+/* Indicador de Tab Ativa */
+.tab-indicator {
+    position: relative;
+}
+
+.tab-indicator::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: #2563eb;
+    border-radius: 3px 3px 0 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.tab-button.active .tab-indicator::after {
+    opacity: 1;
+}
+
+/* Botões de Navegação */
+.tab-navigation-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2rem;
+    gap: 1rem;
+}
+
+.tab-nav-button {
+    padding: 0.75rem 2rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.tab-nav-button-prev {
+    background: #334155;
+    color: white;
+}
+
+.tab-nav-button-prev:hover {
+    background: #475569;
+}
+
+.tab-nav-button-next {
+    background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+    color: white;
+}
+
+.tab-nav-button-next:hover {
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+    transform: translateY(-1px);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .tab-button {
+        font-size: 0.875rem;
+        padding: 0.5rem 1rem !important;
+    }
+    
+    .tab-navigation-buttons {
+        flex-direction: column;
+    }
+    
+    .tab-nav-button {
+        width: 100%;
+    }
+}

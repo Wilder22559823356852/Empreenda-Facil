@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empreenda Fácil - Análise Completa de Abertura de Empresas</title>
+    <link rel="stylesheet" href="../src/styles/main.css">
+    <link rel="stylesheet" href="../src/styles/tabs.css">
+    <link rel="stylesheet" href="../src/styles/components.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 min-h-screen">
+    
+    <!-- Header -->
+    <header class="bg-slate-900/50 backdrop-blur-lg border-b border-slate-700 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-3xl font-bold text-white">💼 Empreenda Fácil</h1>
+                    <p class="text-slate-300 text-sm">Análise Completa para Abertura de Empresas</p>
+                </div>
+                <div class="flex gap-3">
+                    <button onclick="app.exportToPDF()" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg transition flex items-center gap-2">
+                        <span>📄</span> Exportar PDF
+                    </button>
+                    <button onclick="app.sendByEmail()" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition flex items-center gap-2">
+                        <span>📧</span> Enviar por E-mail
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        
+        <!-- Tabs Navigation -->
+        <div id="tabsNavigation" class="bg-slate-800 rounded-t-xl border border-slate-700 p-2 flex gap-2 overflow-x-auto">
+            <!-- Será preenchido pelo JavaScript -->
+        </div>
+
+        <!-- Tab Contents -->
+        <div class="bg-slate-800 rounded-b-xl border-x border-b border-slate-700 p-8">
+            
+            <!-- Tab 1: Dados da Empresa -->
+            <div id="tab-dados-empresa" class="tab-content active">
+                <!-- Conteúdo será carregado do componente -->
+            </div>
+
+            <!-- Tab 2: CNAEs -->
+            <div id="tab-cnae" class="tab-content">
+                <!-- Conteúdo será carregado do componente -->
+            </div>
+
+            <!-- Tab 3: Custos de Abertura -->
+            <div id="tab-custos" class="tab-content">
+                <!-- Conteúdo será carregado do componente -->
+            </div>
+
+            <!-- Tab 4: Funcionários -->
+            <div id="tab-funcionarios" class="tab-content">
+                <!-- Conteúdo será carregado do componente -->
+            </div>
+
+            <!-- Tab 5: Equipamentos -->
+            <div id="tab-equipamentos" class="tab-content">
+                <!-- Conteúdo será carregado do componente -->
+            </div>
+
+            <!-- Tab 6: Análise Final -->
+            <div id="tab-analise" class="tab-content">
+                <!-- Conteúdo será carregado do componente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de E-mail -->
+    <div id="modalEmail" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-4">
+        <div class="bg-slate-800 rounded-xl max-w-md w-full p-6 border border-slate-700">
+            <h3 class="text-xl font-bold text-white mb-4">📧 Enviar Análise por E-mail</h3>
+            <input type="email" id="emailDestino" placeholder="seu@email.com" 
+                class="w-full bg-slate-700 text-white px-4 py-3 rounded-lg border border-slate-600 focus:border-blue-500 focus:outline-none mb-4">
+            <div class="flex gap-3">
+                <button onclick="app.fecharModalEmail()" class="flex-1 bg-slate-700 hover:bg-slate-600 text-white px-4 py-2 rounded-lg transition">
+                    Cancelar
+                </button>
+                <button onclick="app.confirmarEnvioEmail()" class="flex-1 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition">
+                    Enviar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="../src/utils/api.js"></script>
+    <script type="module" src="../src/utils/state.js"></script>
+    <script type="module" src="../src/components/TabNavigation.js"></script>
+    <script type="module" src="../src/components/DadosEmpresa.js"></script>
+    <script type="module" src="../src/components/CNAEsTab.js"></script>
+    <script type="module" src="../src/components/CustosTab.js"></script>
+    <script type="module" src="../src/components/FuncionariosTab.js"></script>
+    <script type="module" src="../src/components/EquipamentosTab.js"></script>
+    <script type="module" src="../src/components/AnaliseTab.js"></script>
+    <script type="module" src="../src/pages/app.js"></script>
+</body>
+</html>
